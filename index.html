@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RODO Suite - road design programs for Indian highway engineers</title>
+<meta name="description" content="RODO Suite: Road Furnishing Plan, L-Section and Cross-Section, Specification Builder, Traffic Census and Axle Load. Download one launcher for Windows; install and update every program from inside it.">
+<link rel="icon" type="image/png" href="rodo.png">
+<style>
+  :root {
+    --bg: #f7f6f2; --surface: #fefefc; --surface-alt: #efeeea; --border: #dfddd7;
+    --text: #1b1b19; --muted: #5b5852; --faint: #928f88;
+    --accent: #2a5bd8; --accent-hover: #1f4fca; --accent-soft: #dde4ff; --accent-text: #1846bb; --on-accent: #ffffff;
+    --nav: #1a1d26; --nav-ink: #ebeef8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141518; --surface: #1c1d21; --surface-alt: #24262b; --border: #33353c;
+      --text: #ececea; --muted: #a9a8a3; --faint: #7b7a76;
+      --accent: #4f7bf0; --accent-hover: #6a8ff3; --accent-soft: #22305a; --accent-text: #9db5ff; --on-accent: #ffffff;
+      --nav: #0f1014; --nav-ink: #ebeef8;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  a { color: var(--accent-text); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header { background: var(--nav); color: var(--nav-ink); }
+  header .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+  header img { width: 32px; height: 32px; }
+  header .name { font-weight: 650; font-size: 18px; letter-spacing: .3px; }
+  header nav { margin-left: auto; display: flex; gap: 22px; }
+  header nav a { color: var(--nav-ink); text-decoration: none; opacity: .85; font-size: 15px; }
+  header nav a:hover { opacity: 1; text-decoration: underline; }
+
+  .hero { padding: 64px 0 48px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: 40px; line-height: 1.15; margin: 0 0 14px; letter-spacing: -.5px; }
+  .hero p.lead { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 560px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--on-accent);
+         text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 26px; border-radius: 8px; }
+  .btn:hover { background: var(--accent-hover); }
+  .btn svg { width: 20px; height: 20px; }
+  .small { color: var(--faint); font-size: 14px; margin-top: 12px; }
+  .logo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 36px;
+               display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .logo-card img { width: 128px; height: 128px; }
+  .logo-card .tag { color: var(--muted); font-size: 15px; text-align: center; }
+
+  section { padding: 44px 0; }
+  section h2 { font-size: 26px; margin: 0 0 8px; }
+  section p.sub { color: var(--muted); margin: 0 0 26px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+  .card h3 { margin: 0 0 4px; font-size: 18px; }
+  .card .prog { color: var(--accent-text); font-size: 13px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; }
+  .card p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+  .step::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 32px; height: 32px;
+                  border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); font-weight: 700; margin-bottom: 10px; }
+  .step h3 { margin: 0 0 6px; font-size: 17px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .note { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; }
+  .note h3 { margin: 0 0 8px; font-size: 18px; }
+  .note ol { margin: 8px 0 0; padding-left: 22px; color: var(--muted); }
+  .note b { color: var(--text); }
+  .smartscreen { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+  .fake-dialog { flex: 0 0 300px; background: #0f5fb0; color: #fff; border-radius: 6px; padding: 18px 20px 16px;
+                 font-size: 13px; line-height: 1.45; }
+  .fake-dialog .t { font-size: 20px; font-weight: 300; margin-bottom: 8px; }
+  .fake-dialog u { cursor: default; }
+  .fake-dialog .b { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+  .fake-dialog .b span { border: 1px solid #fff; padding: 4px 16px; }
+  .fake-dialog .b span.hl { outline: 3px solid #ffd84a; outline-offset: 2px; }
+
+  table.req { border-collapse: collapse; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+              overflow: hidden; }
+  table.req td { padding: 12px 18px; border-top: 1px solid var(--border); vertical-align: top; }
+  table.req tr:first-child td { border-top: 0; }
+  table.req td:first-child { width: 220px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--faint); font-size: 14px; }
+  footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+
+  @media (max-width: 760px) {
+    .hero .wrap, .grid, .steps { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 30px; }
+    header nav { display: none; }
+    table.req td:first-child { width: 130px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="rodo.png" alt="">
+    <span class="name">RODO Suite</span>
+    <nav>
+      <a href="#programs">Programs</a>
+      <a href="#how">How it works</a>
+      <a href="#windows">Windows warning</a>
+      <a href="#needs">System needs</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Road design programs for highway engineers</h1>
+        <p class="lead">Road furnishing plans, sections, specifications and traffic studies to IRC standards.
+          Download one small launcher. It installs, opens and updates every RODO program for you.</p>
+        <a class="btn" id="download" href="https://github.com/sulabh2108/rodo-releases/releases/latest/download/RodoLauncher_1.0.0_Setup.msi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span id="download-text">Download RODO Launcher</span>
+        </a>
+        <div class="small" id="download-info">For Windows 10 and 11 (64-bit). Free while in testing.</div>
+      </div>
+      <div class="logo-card">
+        <img src="rodo.png" alt="RODO logo">
+        <div class="tag">One launcher.<br>Every RODO program.<br>Always up to date.</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="programs">
+    <div class="wrap">
+      <h2>The programs</h2>
+      <p class="sub">Install only the ones you need from inside the launcher. New programs appear there by themselves.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="prog">Rodofur</div>
+          <h3>Road Furnishing Plan</h3>
+          <p>Signs to IRC:67, road markings to IRC:35, crash barriers to IRC:119, km and hectometre stones, junction
+            layouts. Drawings and quantities.</p>
+        </div>
+        <div class="card">
+          <div class="prog">Rodosection</div>
+          <h3>Sections</h3>
+          <p>L-Section, Cross-Section and Area, Typical Cross Section (TCS) and the Bar Chart.</p>
+        </div>
+        <div class="card">
+          <div class="prog">Rodospec</div>
+          <h3>Specification Builder</h3>
+          <p>Specifications for tender documents, from a ready library you can add to and change.</p>
+        </div>
+        <div class="card">
+          <div class="prog">Rodotraffic</div>
+          <h3>Traffic Census &amp; Axle Load</h3>
+          <p>TC SK 1, ADT, PCU, VDF and MSA for pavement design.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">You download only the launcher. Everything else happens inside it.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>Download and install the launcher</h3>
+          <p>Click the Download button and run the file. No administrator password is needed.</p>
+        </div>
+        <div class="step">
+          <h3>Install the programs you need</h3>
+          <p>Each program has an Install button. The launcher downloads it, checks the file is genuine, and installs it.</p>
+        </div>
+        <div class="step">
+          <h3>Updates come by themselves</h3>
+          <p>When a new version is out, the program shows Update. Your projects and settings are always kept.</p>
+        </div>
+      </div>
+      <p class="small">The programs work offline. The launcher only goes online to look for updates.</p>
+    </div>
+  </section>
+
+  <section id="windows">
+    <div class="wrap">
+      <div class="note smartscreen">
+        <div style="flex:1 1 320px">
+          <h3>"Windows protected your PC"? This is normal.</h3>
+          <p style="margin:0;color:var(--muted)">The first time you run the launcher's installer, Windows may show a blue
+            warning because the program is new. To continue:</p>
+          <ol>
+            <li>Click <b>More info</b>.</li>
+            <li>Click <b>Run anyway</b>.</li>
+          </ol>
+          <p class="small">You see this only once, for the launcher. Programs installed by the launcher do not show it.</p>
+        </div>
+        <div class="fake-dialog" aria-hidden="true">
+          <div class="t">Windows protected your PC</div>
+          Microsoft Defender SmartScreen prevented an unrecognised app from starting. Running this app might put your PC at risk.<br>
+          <u>More info</u>
+          <div class="b"><span class="hl">Run anyway</span><span>Don't run</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="needs">
+    <div class="wrap">
+      <h2>System needs</h2>
+      <table class="req">
+        <tr><td>Windows</td><td>Windows 10 or Windows 11, 64-bit</td></tr>
+        <tr><td>Disk space</td><td>About 100 MB for the launcher, and 70 to 100 MB for each program</td></tr>
+        <tr><td>Internet</td><td>Only to install and update. The programs work offline.</td></tr>
+        <tr><td>Anything else?</td><td>No. Everything the programs need comes with them.</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>RODO Suite &middot; Developed by Sulabh Patel</span>
+    <span><a href="https://github.com/sulabh2108/rodo-releases/releases">All versions</a></span>
+  </div>
+</footer>
+
+<script>
+  // Point the Download button at the newest launcher. If GitHub cannot be reached, the fixed link above is kept.
+  fetch("https://api.github.com/repos/sulabh2108/rodo-releases/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return;
+      var msi = rel.assets.find(function (a) { return /^RodoLauncher_.*_Setup\.msi$/.test(a.name); });
+      if (!msi) return;
+      var v = (msi.name.split("_")[1] || "");
+      document.getElementById("download").href = msi.browser_download_url;
+      document.getElementById("download-text").textContent = "Download RODO Launcher " + v;
+      document.getElementById("download-info").textContent =
+        "For Windows 10 and 11 (64-bit) · " + Math.round(msi.size / 1048576) + " MB · Free while in testing.";
+    })
+    .catch(function () { });
+</script>
+</body>
+</html>
