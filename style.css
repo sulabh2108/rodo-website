@@ -1,43 +1,43 @@
-/* RODO Suite web site -- one look for every page (the same colours as the programs' Theme, light / dark by Windows) */
+/* Rodo web site -- the Rodo look (2026-12-19): light, white panels, navy Rodo colour, each program in its own colour; light / dark by Windows */
 :root {
-  --bg: #f7f6f2; --surface: #fefefc; --surface-alt: #efeeea; --border: #dfddd7;
-  --text: #1b1b19; --muted: #5b5852; --faint: #8a877f;
-  --accent: #2a5bd8; --accent-hover: #1f4fca; --accent-soft: #dde4ff; --accent-text: #1846bb; --on-accent: #ffffff;
-  --nav: #1a1d26; --nav-ink: #ebeef8;
+  --bg: #F6F7F9; --surface: #FFFFFF; --surface-alt: #EEF0F3; --border: #E2E5EA;
+  --text: #1B2330; --muted: #5A6372; --faint: #8A919C;
+  --accent: #0F1B2D; --accent-hover: #1F3B63; --accent-soft: #EAF0F8; --accent-text: #1F3B63; --on-accent: #FFFFFF;
+  --saffron: #E8A33D;
+  --nav: #FFFFFF; --nav-ink: #1B2330;
   --p: var(--accent); /* the program's own colour on a product page */
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141518; --surface: #1c1d21; --surface-alt: #24262b; --border: #33353c;
-    --text: #ececea; --muted: #a9a8a3; --faint: #7b7a76;
-    --accent: #4f7bf0; --accent-hover: #6a8ff3; --accent-soft: #22305a; --accent-text: #9db5ff; --on-accent: #ffffff;
-    --nav: #0f1014; --nav-ink: #ebeef8;
+    --bg: #14171C; --surface: #1B1F26; --surface-alt: #232831; --border: #2C323C;
+    --text: #E8EBF0; --muted: #A3AAB5; --faint: #7A818C;
+    --accent: #2B4A7A; --accent-hover: #3A5C90; --accent-soft: #1E2A3D; --accent-text: #9DB7E0; --on-accent: #FFFFFF;
+    --nav: #1B1F26; --nav-ink: #E8EBF0;
   }
-}
-* { box-sizing: border-box; }
+}* { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text);
-       font: 16px/1.6 "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+       font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
 a { color: var(--accent-text); }
 img { max-width: 100%; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
 /* top bar */
-header { background: var(--nav); color: var(--nav-ink); position: sticky; top: 0; z-index: 10; }
+header { background: var(--nav); color: var(--nav-ink); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); }
 header .wrap { display: flex; align-items: center; gap: 12px; min-height: 62px; flex-wrap: wrap; }
 header .brand { display: flex; align-items: center; gap: 10px; color: var(--nav-ink); text-decoration: none; }
 header .brand img { width: 32px; height: 32px; }
-header .brand span { font-weight: 650; font-size: 18px; letter-spacing: .3px; }
+header .brand span { font-weight: 600; font-size: 19px; letter-spacing: .2px; }
 header nav { margin-left: auto; display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
 header nav a { color: var(--nav-ink); text-decoration: none; opacity: .82; font-size: 15px; padding: 8px 12px; border-radius: 6px; }
-header nav a:hover { opacity: 1; background: rgba(255,255,255,.08); }
-header nav a.on { opacity: 1; background: rgba(255,255,255,.12); }
-header nav a.cta { background: var(--accent); opacity: 1; font-weight: 600; margin-left: 6px; }
+header nav a:hover { opacity: 1; background: var(--surface-alt); }
+header nav a.on { opacity: 1; background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+header nav a.cta { background: var(--accent); color: var(--on-accent); opacity: 1; font-weight: 600; margin-left: 6px; }
 header nav a.cta:hover { background: var(--accent-hover); }
 
 /* page tops */
 .hero { padding: 64px 0 52px; }
 .hero .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 44px; align-items: center; }
-.hero h1, .top h1 { font-size: 42px; line-height: 1.15; margin: 0 0 14px; letter-spacing: -.5px; }
+.hero h1, .top h1 { font-size: 42px; line-height: 1.15; margin: 0 0 14px; letter-spacing: -.5px; font-weight: 600; }
 .lead { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 600px; }
 .top { padding: 52px 0 18px; }
 .top .kicker { color: var(--p); font-weight: 650; font-size: 13px; letter-spacing: .6px; text-transform: uppercase; margin-bottom: 6px; }
@@ -54,7 +54,7 @@ header nav a.cta:hover { background: var(--accent-hover); }
 .logo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px;
              display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; justify-items: center; }
 .logo-card a { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--muted); font-size: 13px; }
-.logo-card a img { width: 64px; height: 64px; }
+.logo-card a img { width: 64px; height: 64px; border-radius: 14px; }
 .logo-card a:hover { color: var(--text); }
 
 /* sections */
@@ -71,9 +71,9 @@ p.sub { color: var(--muted); margin: 0 0 26px; max-width: 720px; }
 /* a program in a list */
 a.prog { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--text);
          border-top: 4px solid var(--p); transition: transform .12s, box-shadow .12s; }
-a.prog:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.08); }
+a.prog:hover { border-color: var(--p); border-top-color: var(--p); }
 a.prog .head { display: flex; align-items: center; gap: 12px; }
-a.prog .head img { width: 48px; height: 48px; }
+a.prog .head img { width: 48px; height: 48px; border-radius: 11px; }
 a.prog .name { color: var(--p); font-size: 13px; font-weight: 650; letter-spacing: .5px; text-transform: uppercase; }
 a.prog h3 { margin: 0; }
 a.prog .more { color: var(--p); font-weight: 600; font-size: 14px; margin-top: auto; }
@@ -83,7 +83,7 @@ a.prog .more { color: var(--p); font-weight: 600; font-size: 14px; margin-top: a
 .ptop .wrap { display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center; }
 .ptop .icon { width: 128px; height: 128px; background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
               display: grid; place-items: center; border-bottom: 5px solid var(--p); }
-.ptop .icon img { width: 96px; height: 96px; }
+.ptop .icon img { width: 96px; height: 96px; border-radius: 21px; }
 .ptop .kicker { color: var(--p); font-weight: 650; font-size: 13px; letter-spacing: .6px; text-transform: uppercase; }
 .ptop h1 { font-size: 38px; line-height: 1.15; margin: 4px 0 10px; letter-spacing: -.4px; }
 .ptop .lead { margin-bottom: 20px; }
