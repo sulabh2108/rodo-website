@@ -1,4 +1,4 @@
-/* Rodo web site -- the Rodo look (2026-12-19): light, white panels, navy Rodo colour, each program in its own colour; light / dark by Windows */
+/* Rodo web site -- the Rodo look: ALWAYS LIGHT (2026-12-20, Sulabh: "light version"), white panels, navy Rodo colour, each program in its own colour */
 :root {
   --bg: #F6F7F9; --surface: #FFFFFF; --surface-alt: #EEF0F3; --border: #E2E5EA;
   --text: #1B2330; --muted: #5A6372; --faint: #8A919C;
@@ -6,15 +6,9 @@
   --saffron: #E8A33D;
   --nav: #FFFFFF; --nav-ink: #1B2330;
   --p: var(--accent); /* the program's own colour on a product page */
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14171C; --surface: #1B1F26; --surface-alt: #232831; --border: #2C323C;
-    --text: #E8EBF0; --muted: #A3AAB5; --faint: #7A818C;
-    --accent: #2B4A7A; --accent-hover: #3A5C90; --accent-soft: #1E2A3D; --accent-text: #9DB7E0; --on-accent: #FFFFFF;
-    --nav: #1B1F26; --nav-ink: #E8EBF0;
-  }
-}* { box-sizing: border-box; }
+* { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text);
        font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
 a { color: var(--accent-text); }
@@ -138,4 +132,39 @@ footer .brand img { width: 26px; height: 26px; }
   .hero h1, .top h1, .ptop h1 { font-size: 30px; }
   header nav a { padding: 6px 8px; font-size: 14px; }
   table.req td:first-child { width: 130px; }
+}
+
+/* 2026-12-20: light hero, "what you can do" lists, coming-soon cards */
+.hero { background: linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 100%); border-bottom: 1px solid var(--border); }
+.ptop { background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%); }
+.stats { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 22px; }
+.stats div { font-size: 14px; color: var(--muted); }
+.stats b { display: block; font-size: 26px; color: var(--text); line-height: 1.1; }
+.can { display: grid; grid-template-columns: 300px 1fr; gap: 26px; background: var(--surface); border: 1px solid var(--border);
+       border-left: 5px solid var(--p); border-radius: 12px; padding: 24px 26px; margin-bottom: 18px; }
+.can .who { display: flex; flex-direction: column; gap: 10px; }
+.can .who img { width: 64px; height: 64px; border-radius: 14px; }
+.can .who .name { color: var(--p); font-size: 13px; font-weight: 650; letter-spacing: .5px; text-transform: uppercase; }
+.can .who h3 { margin: 0; font-size: 21px; }
+.can .who p { margin: 0; color: var(--muted); font-size: 15px; }
+.can .who a { font-weight: 600; font-size: 14px; color: var(--p); text-decoration: none; }
+.can h4 { margin: 0 0 8px; font-size: 14px; color: var(--faint); text-transform: uppercase; letter-spacing: .5px; }
+.can .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.can ul.ticks li { font-size: 15px; }
+.can .out { margin-top: 16px; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
+.jump a { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 14px;
+          text-decoration: none; color: var(--text); }
+.jump a:hover { border-color: var(--accent); }
+.card.soon { opacity: .75; border-style: dashed; }
+.card.soon .more { color: var(--faint); }
+.badge { display: inline-block; background: var(--accent-soft); color: var(--accent-text); border-radius: 999px; padding: 2px 10px;
+         font-size: 12px; font-weight: 600; vertical-align: middle; margin-left: 6px; }
+table.facts { border-collapse: collapse; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 15px; }
+table.facts th, table.facts td { padding: 10px 16px; border-top: 1px solid var(--border); text-align: left; vertical-align: top; }
+table.facts th { background: var(--surface-alt); border-top: 0; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+table.facts td:first-child { font-weight: 600; white-space: nowrap; }
+@media (max-width: 820px) {
+  .can, .can .cols { grid-template-columns: 1fr; }
+  table.facts td:first-child { white-space: normal; }
 }
