@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rodo Draw - Typical Cross Section, Cross-Section and Bar Chart - Rodo</title>
-<meta name="description" content="Rodo Draw: the Typical Cross Section drawing, Cross-Section and Area with pavement quantities, and the construction Bar Chart, in PDF, AutoCAD and Excel.">
+<title>Rodo Draw - Cross-sections, Typical Cross Section, culverts and Bar Chart - Rodo</title>
+<meta name="description" content="Rodo Draw: many cross-sections on a sheet with the area table pasted from Excel, cut and fill areas, the Typical Cross Section, pipe culvert, box culvert and slab drain drawings and the construction Bar Chart, in PDF, AutoCAD and Excel.">
 <link rel="icon" type="image/png" href="rodo.png">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#F6F7F9">
+<link rel="stylesheet" href="style.css?v=5b350133">
 <style>:root { --p: #2E7D4F; }</style>
+<script>document.documentElement.className += ' js';</script>
+<script src="site.js?v=4f155279" defer></script>
+<script src="demos.js?v=22650460" defer></script>
 </head>
-<body>
+<body class="pg">
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header>
   <div class="wrap">
@@ -21,6 +26,7 @@
       <a href="download.html" class="cta">Download</a>
       <a href="about.html">About</a>
     </nav>
+    <button class="snd" type="button" aria-pressed="false" title="Sounds on / off" aria-label="Sounds on or off"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>
   </div>
 </header>
 
@@ -30,25 +36,50 @@
     <div class="icon"><img src="img/rodotsection.png" alt="Rodo Draw logo"></div>
     <div>
       <div class="kicker">Rodo Draw</div>
-      <h1>Typical Cross Section, Cross-Section and Bar Chart</h1>
-      <p class="lead">The road's cross-section drawings and quantities: from your field book to finished sheets in PDF, AutoCAD and
-        Excel.</p>
-      <div class="btns"><a class="btn" href="download.html">Get Rodo Draw</a><a class="btn ghost" href="products.html">All programs</a></div>
+      <h1>Cross-sections and road drawings</h1>
+      <p class="lead">The road's drawings and quantities: many cross-sections on one sheet with the area table you paste from Excel,
+        the Typical Cross Section, culvert drawings and the Bar Chart &ndash; from your field book to finished sheets in PDF, AutoCAD and Excel.</p>
+      <div class="btns"><a class="btn prog-btn" href="download.html">Get Rodo Draw</a><a class="btn ghost" href="features.html#rodotsection">Everything it does</a></div>
     </div>
   </div>
 </div>
 
+<section style="padding-top:6px">
+  <div class="wrap">
+    <div class="demo" data-demo="draw"><p class="nojs">This live drawing needs JavaScript turned on.</p></div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
-    <h2>Three tools</h2>
+    <h2>What it does</h2>
     <div class="grid two">
+      <div class="card"><h3>Many cross-sections on sheets</h3><p>Every chainage's section laid out in rows and columns on one paper, in
+        chainage order, with a title block and SHEET 1 OF n &ndash; or one section per AutoCAD layer group (CH 0+100 OGL / FRL / TEXT / AREA TABLE).</p></div>
+      <div class="card"><h3>Area table from Excel</h3><p>Copy your table from Excel (Chainage and any columns). Each row finds its own section
+        by chainage &ndash; 100, 0+100, 0/100 all match &ndash; and prints as a small box on that section. Rows with no section are listed.</p></div>
+      <div class="card"><h3>Cross-Section and Area</h3><p>Cross-sections from the field book (rise and fall), cut / fill areas and pavement
+        course quantities, to Excel and PDF.</p></div>
       <div class="card"><h3>Typical Cross Section (TCS)</h3><p>The pavement's typical cross section for new work, widening or
-        resurfacing, drawn to scale with every layer labelled. PDF and AutoCAD.</p></div>
-      <div class="card"><h3>Cross-Section and Area</h3><p>Cross-sections from the field book (rise and fall), pavement course
-        quantities and cut / fill areas, to Excel and PDF.</p></div>
-      <div class="card"><h3>Bar Chart</h3><p>The road after its last work against this work's proposal, chainage by chainage,
-        as an A4 Excel bar chart with its summary.</p></div>
+        resurfacing, drawn to scale with every layer labelled, in the department's sheet style.</p></div>
+      <div class="card"><h3>Culverts</h3><p>Pipe culvert, box culvert and slab drain drawings, with the key sizes on top and linked to each other.</p></div>
+      <div class="card"><h3>Bar Chart</h3><p>The road after its last work against this work's proposal, chainage by chainage, as an A4 Excel bar chart with its summary.</p></div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>On the screen</h2>
+    <p class="sub">Settings on the left, the sheet on the right: zoom with the buttons or Ctrl + wheel, drag to move, export under the drawing.</p>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Rodo Draw &middot; Cross-Section &amp; Area</span></div><img src="img/shots/rodotsection.png" alt="Rodo Draw: six cross-sections on one sheet, with the settings beside it" loading="lazy" width="1044" height="752"></figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What you get</h2>
+    <ul class="chips"><li>Cross-section sheets (PDF)</li><li>AutoCAD DXF / DWG</li><li>Area table on each section</li><li>Areas and quantities in Excel</li><li>TCS drawing</li><li>Culvert drawings</li><li>A4 Excel bar chart</li></ul>
   </div>
 </section>
 </main>
@@ -64,7 +95,7 @@
       <h4>Products</h4>
         <a href="rodofur.html">Rodo Furnish &middot; Road Furnishing Plan</a>
         <a href="rodolsection.html">Rodo L Section &middot; L-Section</a>
-        <a href="rodotsection.html">Rodo XSection &middot; TCS, Cross-Section, Bar Chart</a>
+        <a href="rodotsection.html">Rodo Draw &middot; Cross-Sections, TCS, Culverts, Bar Chart</a>
         <a href="rodospec.html">Rodo Spec &middot; Specification Builder</a>
         <a href="rodotraffic.html">Rodo Traffic &middot; Traffic Census &amp; Axle Load</a>
         <a href="rodopic.html">Rodo Pic &middot; Photo Report</a>
@@ -73,10 +104,13 @@
         <a href="rodoexcess.html">Rodo Excess &middot; Excess Proposal</a>
         <a href="rodoplotter.html">Rodo Plotter &middot; Survey to Cross-Sections</a>
         <a href="rodopave.html">Rodo Pave &middot; Pavement Design</a>
+        <a href="rodotest.html">Rodo Test &middot; Material Testing</a>
     </div>
     <div>
       <h4>Rodo</h4>
         <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="features.html">What it can do</a>
         <a href="download.html">Download</a>
         <a href="about.html">About</a>
     </div>
