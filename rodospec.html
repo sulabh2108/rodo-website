@@ -6,10 +6,15 @@
 <title>Rodo Spec - Specification Builder - Rodo</title>
 <meta name="description" content="Rodo Spec reads the BOQ Excel, matches every item to its MoRTH, MoRD or IRC specification and makes the tender specification in Word with the office stamp.">
 <link rel="icon" type="image/png" href="rodo.png">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#F6F7F9">
+<link rel="stylesheet" href="style.css?v=5b350133">
 <style>:root { --p: #5B3FA0; }</style>
+<script>document.documentElement.className += ' js';</script>
+<script src="site.js?v=4f155279" defer></script>
+<script src="demos.js?v=22650460" defer></script>
 </head>
-<body>
+<body class="pg">
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header>
   <div class="wrap">
@@ -21,6 +26,7 @@
       <a href="download.html" class="cta">Download</a>
       <a href="about.html">About</a>
     </nav>
+    <button class="snd" type="button" aria-pressed="false" title="Sounds on / off" aria-label="Sounds on or off"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>
   </div>
 </header>
 
@@ -33,10 +39,16 @@
       <h1>Specification Builder</h1>
       <p class="lead">Import the BOQ (Schedule B). Rodo Spec finds the right specification for every item, and one click makes the
         tender specification in Word, ready to print.</p>
-      <div class="btns"><a class="btn" href="download.html">Get Rodo Spec</a><a class="btn ghost" href="products.html">All programs</a></div>
+      <div class="btns"><a class="btn prog-btn" href="download.html">Get Rodo Spec</a><a class="btn ghost" href="products.html">All programs</a></div>
     </div>
   </div>
 </div>
+
+<section style="padding-top:6px">
+  <div class="wrap">
+    <div class="demo" data-demo="spec"><p class="nojs">This live drawing needs JavaScript turned on.</p></div>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -47,6 +59,14 @@
       <div class="card"><h3>Check the scores</h3><p>Low matches show in red. Change one with a double-click; Rodo Spec learns your choice.</p></div>
       <div class="card"><h3>Generate</h3><p>The tender specification in Word with an index, the basis of each item and the office stamp.</p></div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>On the screen</h2>
+    <p class="sub">The specification library: search with any words in any order and read the full text before it goes into the tender.</p>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Rodo Spec &middot; Spec Library</span></div><img src="img/shots/rodospec.png" alt="Rodo Spec: the specification library with search and the full text" loading="lazy"></figure>
   </div>
 </section>
 
@@ -80,7 +100,7 @@
       <h4>Products</h4>
         <a href="rodofur.html">Rodo Furnish &middot; Road Furnishing Plan</a>
         <a href="rodolsection.html">Rodo L Section &middot; L-Section</a>
-        <a href="rodotsection.html">Rodo XSection &middot; TCS, Cross-Section, Bar Chart</a>
+        <a href="rodotsection.html">Rodo Draw &middot; Cross-Sections, TCS, Culverts, Bar Chart</a>
         <a href="rodospec.html">Rodo Spec &middot; Specification Builder</a>
         <a href="rodotraffic.html">Rodo Traffic &middot; Traffic Census &amp; Axle Load</a>
         <a href="rodopic.html">Rodo Pic &middot; Photo Report</a>
@@ -89,10 +109,13 @@
         <a href="rodoexcess.html">Rodo Excess &middot; Excess Proposal</a>
         <a href="rodoplotter.html">Rodo Plotter &middot; Survey to Cross-Sections</a>
         <a href="rodopave.html">Rodo Pave &middot; Pavement Design</a>
+        <a href="rodotest.html">Rodo Test &middot; Material Testing</a>
     </div>
     <div>
       <h4>Rodo</h4>
         <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="features.html">What it can do</a>
         <a href="download.html">Download</a>
         <a href="about.html">About</a>
     </div>
