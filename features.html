@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Rodo can do - every feature - Rodo</title>
-<meta name="description" content="Everything the Rodo programs can do for a highway office: road furnishing plans, L-sections, cross-sections, pavement design, traffic census, specifications, excess proposals, survey plotting, photo reports, PDF tools and a works planner.">
+<meta name="description" content="Everything the Rodo programs can do for a highway office: road furnishing plans, L-sections, cross-sections, pavement design, material testing, traffic census, specifications, excess proposals, survey plotting, photo reports, PDF tools and a works planner.">
 <link rel="icon" type="image/png" href="rodo.png">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#F6F7F9">
+<link rel="stylesheet" href="style.css?v=5b350133">
+<script>document.documentElement.className += ' js';</script>
+<script src="site.js?v=4f155279" defer></script>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header>
   <div class="wrap">
@@ -20,6 +24,7 @@
       <a href="download.html" class="cta">Download</a>
       <a href="about.html">About</a>
     </nav>
+    <button class="snd" type="button" aria-pressed="false" title="Sounds on / off" aria-label="Sounds on or off"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>
   </div>
 </header>
 
@@ -28,10 +33,10 @@
   <div class="wrap">
     <h1>What Rodo can do</h1>
     <p class="lead">Every Rodo program, what you give it, what it does and what you get out &ndash; in one place. All of them work
-      offline on your own PC, follow IRC and MoRTH, and print your office's details on every sheet.</p>
+      offline on your own PC, follow IRC, MoRTH and IS codes, and print your office's details on every sheet.</p>
     <div class="jump">
       <a href="#rodofur">Furnishing plan</a><a href="#rodolsection">L-Section</a><a href="#rodotsection">Cross-sections</a>
-      <a href="#rodopave">Pavement design</a><a href="#rodotraffic">Traffic</a><a href="#rodoplotter">Survey</a>
+      <a href="#rodopave">Pavement design</a><a href="#rodotest">Lab tests</a><a href="#rodotraffic">Traffic</a><a href="#rodoplotter">Survey</a>
       <a href="#rodospec">Specifications</a><a href="#rodoexcess">Excess proposal</a><a href="#rodopic">Photo report</a>
       <a href="#rodopdf">PDF tools</a><a href="#rodoplanner">Planner</a><a href="#common">In every program</a>
     </div>
@@ -46,8 +51,9 @@
       <tr><th>Your job</th><th>Program</th><th>You get</th></tr>
       <tr><td>Road furnishing plan for an estimate</td><td><a href="#rodofur">Rodo Furnish</a></td><td>A3 drawings, setting-out schedule, quantities</td></tr>
       <tr><td>L-Section of a road</td><td><a href="#rodolsection">Rodo L Section</a></td><td>PDF sheets, AutoCAD, Excel</td></tr>
-      <tr><td>Typical cross section, cross-sections and areas, bar chart</td><td><a href="#rodotsection">Rodo Draw</a></td><td>PDF, AutoCAD, Excel</td></tr>
-      <tr><td>Crust design (BC / DBM / WMM / GSB) by IRC:37</td><td><a href="#rodopave">Rodo Pave</a></td><td>PASS / FAIL, strains, design report</td></tr>
+      <tr><td>Cross-sections on sheets with the area table, TCS, culverts, bar chart</td><td><a href="#rodotsection">Rodo Draw</a></td><td>PDF, AutoCAD, Excel</td></tr>
+      <tr><td>Crust design by IRC:37, IRC:SP:72 or IRC:58</td><td><a href="#rodopave">Rodo Pave</a></td><td>PASS / FAIL, strains, PDF / Excel report</td></tr>
+      <tr><td>Lab tests of soil, aggregate, cement, concrete, steel, bitumen ...</td><td><a href="#rodotest">Rodo Test</a></td><td>Working, PASS / FAIL, proforma, report</td></tr>
       <tr><td>Traffic census, ADT, PCU, VDF, MSA</td><td><a href="#rodotraffic">Rodo Traffic</a></td><td>TC SK 1 workbook, Excel tables, Word report</td></tr>
       <tr><td>Total station / GPS survey to sections, contours, volumes</td><td><a href="#rodoplotter">Rodo Plotter</a></td><td>Excel, PDF sheets, AutoCAD, KML</td></tr>
       <tr><td>Tender specification from the BOQ</td><td><a href="#rodospec">Rodo Spec</a></td><td>Word specification with index</td></tr>
@@ -69,18 +75,18 @@
         <div class="cols">
           <div><h4>It can</h4><ul class="ticks">
             <li><b>Place all 218 IRC:67-2022 signs</b> &ndash; mandatory, cautionary, informatory, facility and route markers.</li>
-            <li><b>Treat every curve</b> &ndash; chevrons and curve signs from the radius and the speed.</li>
+            <li><b>Treat every curve</b> &ndash; the warning sign before it, chevrons on the outer edge, hair pin bend signs on sharp U-turns.</li>
             <li><b>Draw road markings to IRC:35</b> &ndash; centre and edge lines, no-overtaking zones, bar markings.</li>
-            <li><b>Add road studs, hazard markers and delineators</b> at bridges, culverts and junctions.</li>
+            <li><b>Put road studs in the gaps</b> of the centre line; hazard markers and delineators at bridges, culverts and junctions.</li>
           </ul></div>
           <div><h4>And also</h4><ul class="ticks">
             <li><b>Crash barriers to IRC:119</b> where the fill height and the curve need them.</li>
             <li><b>Kilometre and 200 m stones</b> to IRC:8 / IRC:26.</li>
-            <li><b>Junction layouts</b> with village and direction boards.</li>
+            <li><b>A placing proforma</b> &ndash; side, offset, height, angle and colour of every item with its IRC clause, on screen, in the PDF and in Excel.</li>
             <li><b>Red / orange checks</b> with the IRC clause; move, add or hide any board and the checks update.</li>
           </ul></div>
         </div>
-        <div class="out"><h4>You get</h4><ul class="chips"><li>A3 plan sheets (PDF)</li><li>AutoCAD DWG / DXF</li><li>Setting-out schedule</li><li>Quantities for the estimate</li><li>Check report</li><li>KML for Google Earth</li></ul></div>
+        <div class="out"><h4>You get</h4><ul class="chips"><li>A3 plan sheets (PDF)</li><li>AutoCAD DWG / DXF</li><li>Setting-out schedule</li><li>Quantities for the estimate</li><li>Placing proforma</li><li>Check report</li><li>KML for Google Earth</li></ul></div>
       </div>
     </div>
 
@@ -105,26 +111,27 @@
     </div>
 
     <div class="can" id="rodotsection" style="--p:#2E7D4F">
-      <div class="who"><img src="img/rodotsection.png" alt=""><div class="name">Rodo Draw</div><h3>TCS, Cross-Section, Bar Chart</h3>
-        <p>Three office drawings in one program.</p><a href="rodotsection.html">Product page &rarr;</a></div>
+      <div class="who"><img src="img/rodotsection.png" alt=""><div class="name">Rodo Draw</div><h3>Cross-sections and road drawings</h3>
+        <p>Cross-sections with their area table, TCS, culverts and the Bar Chart.</p><a href="rodotsection.html">Product page &rarr;</a></div>
       <div>
         <div class="cols">
           <div><h4>It can</h4><ul class="ticks">
-            <li><b>Draw the Typical Cross Section</b> for new work, widening or resurfacing, to scale, every layer labelled.</li>
-            <li><b>Make Cross-Sections and Areas</b> from the field book (rise and fall): pavement course quantities and cut / fill areas.</li>
+            <li><b>Put many cross-sections on a sheet</b> &ndash; rows and columns in chainage order, or one per AutoCAD layer group.</li>
+            <li><b>Take the area table from Excel</b> &ndash; each row finds its section by chainage and prints as a box on it.</li>
+            <li><b>Make Cross-Sections and Areas</b> from the field book: cut / fill areas and pavement course quantities.</li>
           </ul></div>
           <div><h4>And also</h4><ul class="ticks">
-            <li><b>Make the Bar Chart</b> &ndash; the road after its last work against this proposal, chainage by chainage, with a summary.</li>
-            <li><b>Take sections from Rodo Plotter</b> straight in, with the F.R.L. filled.</li>
+            <li><b>Draw the Typical Cross Section</b> for new work, widening or resurfacing, every layer labelled.</li>
+            <li><b>Draw culverts</b> &ndash; pipe, box and slab drain, with linked key sizes.</li>
+            <li><b>Make the Bar Chart</b> &ndash; the road after its last work against this proposal, with a summary.</li>
           </ul></div>
         </div>
-        <div class="out"><h4>You get</h4><ul class="chips"><li>TCS in PDF and AutoCAD</li><li>Cross-sections in PDF</li><li>Areas in Excel</li><li>A4 Excel bar chart</li></ul></div>
+        <div class="out"><h4>You get</h4><ul class="chips"><li>Cross-section sheets (PDF)</li><li>AutoCAD DXF / DWG</li><li>Areas in Excel</li><li>TCS and culvert drawings</li><li>A4 Excel bar chart</li></ul></div>
       </div>
     </div>
-
     <div class="can" id="rodopave" style="--p:#6D4C2F">
       <div class="who"><img src="img/rodopave.png" alt=""><div class="name">Rodo Pave <span class="badge">New</span></div><h3>Pavement and crust design</h3>
-        <p>Flexible pavement by IRC:37-2018 with layered elastic analysis, like IITPAVE.</p><a href="rodopave.html">Product page &rarr;</a></div>
+        <p>IRC:37 flexible, IRC:SP:72 rural, IRC:58 rigid, and layer analysis like IITPAVE.</p><a href="rodopave.html">Product page &rarr;</a></div>
       <div>
         <div class="cols">
           <div><h4>It can</h4><ul class="ticks">
@@ -135,11 +142,12 @@
           <div><h4>And also</h4><ul class="ticks">
             <li><b>Find the strains</b> under the IRC dual wheel by layered elastic analysis.</li>
             <li><b>Check fatigue and rutting</b> at 80 or 90 % reliability, with the life in msa.</li>
-            <li><b>Find the thinnest DBM</b> that passes, in one click.</li>
+            <li><b>Find the thinnest DBM</b> that passes, in one click, and compare options side by side.</li>
+            <li><b>Rural roads by IRC:SP:72</b>, <b>rigid pavement</b> by the IRC:58 approach and a free <b>layer analysis</b>.</li>
           </ul></div>
         </div>
-        <div class="out"><h4>You get</h4><ul class="chips"><li>PASS / FAIL</li><li>Strain table</li><li>Crust drawing</li><li>Design report</li><li>Saved designs</li></ul>
-          <p class="small">Coming next: layer analysis, rural roads (IRC:SP:72), rigid pavement (IRC:58), overlays (IRC:115).</p></div>
+        <div class="out"><h4>You get</h4><ul class="chips"><li>PASS / FAIL</li><li>Strain table</li><li>Crust drawing</li><li>PDF report</li><li>Excel report</li><li>Saved designs</li></ul>
+          <p class="small">Coming next: overlays (IRC:115).</p></div>
       </div>
     </div>
 
@@ -277,12 +285,25 @@
       </div>
     </div>
 
-    <div class="can" style="--p:#5C6B7A">
-      <div class="who"><img src="img/rodotest.png" alt=""><div class="name">Rodo Test <span class="badge">Coming soon</span></div><h3>Material testing</h3>
-        <p>Being made. It will show in the launcher by itself when it is ready.</p></div>
-      <div><p class="sub" style="margin:0">Rodo Test is the next program in the family. Install the launcher now and it will appear there as soon as it is out.</p></div>
+    <div class="can" id="rodotest" style="--p:#5C6B7A">
+      <div class="who"><img src="img/rodotest.png" alt=""><div class="name">Rodo Test <span class="badge new">New</span></div><h3>Material testing</h3>
+        <p>45 lab tests by IS codes, with the working and the proforma.</p><a href="rodotest.html">Product page &rarr;</a></div>
+      <div>
+        <div class="cols">
+          <div><h4>It can</h4><ul class="ticks">
+            <li><b>Test soil, aggregate and sand</b> &ndash; grain size, limits, Proctor, CBR, field density, impact, abrasion, flakiness, grading zone.</li>
+            <li><b>Test cement, concrete and steel</b> &ndash; setting time, soundness, cube strength, slump, flexure, tensile and bend tests.</li>
+            <li><b>Test bitumen, bricks and paver blocks</b> &ndash; penetration, softening point, ductility, viscosity, absorption, strength.</li>
+          </ul></div>
+          <div><h4>And also</h4><ul class="ticks">
+            <li><b>Design mixes</b> &ndash; concrete by IS 10262:2019, Marshall mix design, gradation blending for GSB / WMM / DBM / BC.</li>
+            <li><b>Show every step</b> of the working, the limit and PASS / FAIL; unsure limits are marked "check with the code".</li>
+            <li><b>Print a blank proforma</b> for the lab or the filled report, with the job details on top.</li>
+          </ul></div>
+        </div>
+        <div class="out"><h4>You get</h4><ul class="chips"><li>Filled report (PDF / Excel)</li><li>Blank proforma</li><li>5 worked examples per test</li><li>Saved tests</li></ul></div>
+      </div>
     </div>
-
   </div>
 </section>
 
@@ -294,7 +315,7 @@
       <div class="card"><h3>Save and carry on</h3><p>Save your work, open it later; recent files are on the Home page.</p></div>
       <div class="card"><h3>Copy to and from Excel</h3><p>Copy tables to Excel or Word and paste rows from Excel straight in.</p></div>
       <div class="card"><h3>Works offline</h3><p>Everything runs on your PC; your projects never leave it. Internet only to install and update.</p></div>
-      <div class="card"><h3>Easy screens</h3><p>Big tiles on Home, one job per page, settings in pop-up windows, a progress bar on long jobs.</p></div>
+      <div class="card"><h3>Easy screens</h3><p>Big tiles on Home, a left panel that folds to a thin strip, + / &minus; parts, previews that zoom and pan, a progress bar on long jobs.</p></div>
       <div class="card"><h3>One launcher</h3><p>Install, open and update every program from one small window.</p></div>
     </div>
   </div>
@@ -319,7 +340,7 @@
       <h4>Products</h4>
         <a href="rodofur.html">Rodo Furnish &middot; Road Furnishing Plan</a>
         <a href="rodolsection.html">Rodo L Section &middot; L-Section</a>
-        <a href="rodotsection.html">Rodo XSection &middot; TCS, Cross-Section, Bar Chart</a>
+        <a href="rodotsection.html">Rodo Draw &middot; Cross-Sections, TCS, Culverts, Bar Chart</a>
         <a href="rodospec.html">Rodo Spec &middot; Specification Builder</a>
         <a href="rodotraffic.html">Rodo Traffic &middot; Traffic Census &amp; Axle Load</a>
         <a href="rodopic.html">Rodo Pic &middot; Photo Report</a>
@@ -328,10 +349,13 @@
         <a href="rodoexcess.html">Rodo Excess &middot; Excess Proposal</a>
         <a href="rodoplotter.html">Rodo Plotter &middot; Survey to Cross-Sections</a>
         <a href="rodopave.html">Rodo Pave &middot; Pavement Design</a>
+        <a href="rodotest.html">Rodo Test &middot; Material Testing</a>
     </div>
     <div>
       <h4>Rodo</h4>
         <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="features.html">What it can do</a>
         <a href="download.html">Download</a>
         <a href="about.html">About</a>
     </div>
