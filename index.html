@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rodo - road design programs for Indian highway engineers</title>
-<meta name="description" content="Rodo: road furnishing plans, L-sections and cross-sections, pavement design by IRC:37, specifications, traffic census and site photo reports for highway engineers. One launcher for Windows installs and updates every program.">
+<meta name="description" content="Rodo: road furnishing plans, L-sections and cross-sections, pavement design by IRC, material testing by IS codes, specifications, traffic census and site photo reports for highway engineers. One launcher for Windows installs and updates every program.">
 <link rel="icon" type="image/png" href="rodo.png">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#F6F7F9">
+<link rel="stylesheet" href="style.css?v=5b350133">
+<script>document.documentElement.className += ' js';</script>
+<script src="site.js?v=4f155279" defer></script>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header>
   <div class="wrap">
@@ -20,6 +24,7 @@
       <a href="download.html" class="cta">Download</a>
       <a href="about.html">About</a>
     </nav>
+    <button class="snd" type="button" aria-pressed="false" title="Sounds on / off" aria-label="Sounds on or off"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>
   </div>
 </header>
 
@@ -27,9 +32,10 @@
 <div class="hero">
   <div class="wrap">
     <div>
-      <h1>Road design programs for highway engineers</h1>
-      <p class="lead">Road furnishing plans, L-sections and cross-sections, pavement design, traffic studies, specifications and site photo reports, made the way
-        Indian R&amp;B and highway offices work: to IRC and MoRTH, with your office's stamp on every sheet.</p>
+      <div class="eyebrow"><b>New</b> Rodo Test (45 lab tests) &middot; Rodo Draw &middot; Rodo Pave</div>
+      <h1>Road design programs <span class="grad">for highway engineers</span></h1>
+      <p class="lead">Road furnishing plans, L-sections and cross-sections, pavement design, lab tests, traffic studies, specifications and
+        site photo reports, made the way Indian R&amp;B and highway offices work: to IRC, MoRTH and IS codes, with your office's stamp on every sheet.</p>
       <div class="btns">
         <a class="btn" href="download/">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -38,93 +44,114 @@
         <a class="btn ghost" href="products.html">See the programs</a>
       </div>
       <div class="small">For Windows 10 and 11 (64-bit) &middot; 53 MB &middot; Free while in testing.</div>
-      <div class="stats"><div><b>11</b>programs</div><div><b>IRC</b>&amp; MoRTH</div><div><b>100 %</b>offline</div><div><b>1</b>launcher</div></div>
+      <div class="stats"><div><b data-count="12">12</b>programs</div><div><b>IRC</b>MoRTH &amp; IS</div><div><b>100 %</b>offline</div><div><b data-count="1">1</b>launcher</div></div>
     </div>
-    <div class="logo-card">
-      <a href="rodofur.html"><img src="img/rodofur.png" alt="">Rodo Furnish</a>
-      <a href="rodolsection.html"><img src="img/rodolsection.png" alt="">Rodo L Section</a>
-      <a href="rodotsection.html"><img src="img/rodotsection.png" alt="">Rodo Draw</a>
-      <a href="rodospec.html"><img src="img/rodospec.png" alt="">Rodo Spec</a>
-      <a href="rodotraffic.html"><img src="img/rodotraffic.png" alt="">Rodo Traffic</a>
-      <a href="rodopic.html"><img src="img/rodopic.png" alt="">Rodo Pic</a>
-      <a href="rodopdf.html"><img src="img/rodopdf.png" alt="">Rodo PDF</a>
-      <a href="rodoplanner.html"><img src="img/rodoplanner.png" alt="">Rodo Plan</a>
-      <a href="rodoplotter.html"><img src="img/rodoplotter.png" alt="">Rodo Plotter</a>
-      <a href="rodoexcess.html"><img src="img/rodoexcess.png" alt="">Rodo Excess</a>
-      <a href="rodopave.html"><img src="img/rodopave.png" alt="">Rodo Pave</a>
+
+    <div class="scene" aria-label="A road being drawn, with signs placed along it">
+      <svg viewBox="0 0 500 400" role="img" aria-hidden="true">
+        <defs>
+          <path id="heroRoad" d="M-20 330 C120 330 180 250 250 200 S380 80 520 70"/>
+          <filter id="glow" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="2"/></filter>
+          <pattern id="field" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><path d="M0 13h26" stroke="#C6DDC2" stroke-width="1"/></pattern>
+        </defs>
+        <rect width="500" height="400" fill="url(#field)" opacity=".7"/>
+        <g fill="none" stroke="#BFD3BC" stroke-width="1.2" opacity=".8">
+          <path d="M0 60 Q120 20 220 70 T500 30"/><path d="M0 100 Q130 60 230 110 T500 80"/><path d="M0 390 Q150 360 260 380 T500 350"/>
+        </g>
+        <g fill="#9CC596"><circle cx="60" cy="210" r="16"/><circle cx="82" cy="222" r="12"/><circle cx="420" cy="240" r="18"/><circle cx="444" cy="226" r="12"/><circle cx="330" cy="330" r="15"/><circle cx="140" cy="60" r="13"/></g>
+        <g fill="none" stroke-linecap="butt">
+          <use href="#heroRoad" class="road-draw" stroke="#CDBB98" stroke-width="62"/>
+          <use href="#heroRoad" class="road-draw" stroke="#FFFFFF" stroke-width="48"/>
+          <use href="#heroRoad" class="road-draw" stroke="#4B5361" stroke-width="44"/>
+        </g>
+        <g class="tag" style="animation-delay:2.1s"><use href="#heroRoad" class="lane" fill="none" stroke="#fff" stroke-width="2.4"/></g>
+        <use href="#heroRoad" class="tag" fill="none" stroke="#FFE7A6" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 48" stroke-dashoffset="-35" filter="url(#glow)" style="animation-delay:2.6s"/>
+        <!-- curve warning sign before the left bend, on the left -->
+        <g transform="translate(46 282)"><g class="pop" style="animation-delay:2.4s"><line x1="0" y1="0" x2="0" y2="-14" stroke="#5A6372" stroke-width="2"/><path d="M0 -40 15 -14H-15z" fill="#fff" stroke="#D32F2F" stroke-width="3.4" stroke-linejoin="round"/><path d="M3 -19v-6q0-4-4-4h-2M-2 -32l-3 3 3 3" fill="none" stroke="#111" stroke-width="2"/></g></g>
+        <!-- km stone -->
+        <g transform="translate(163 317)"><g class="pop" style="animation-delay:2.7s"><path d="M-7 0v-16q0-7 7-7t7 7v16z" fill="#F4F1EA" stroke="#8A919C"/><path d="M-7 -16q0-7 7-7t7 7v1h-14z" fill="#E6A23C"/><text x="0" y="-5" font-size="7" text-anchor="middle" fill="#1B2330">4</text></g></g>
+        <!-- chevrons on the outer edge of the right bend -->
+        <g transform="translate(325 94)"><g class="pop" style="animation-delay:3.0s"><line y2="-10" stroke="#5A6372" stroke-width="2"/><rect x="-11" y="-32" width="22" height="22" rx="2" fill="#F7C531" stroke="#1B2330"/><path d="M-4 -27 4 -21-4 -15" fill="none" stroke="#111" stroke-width="3.6"/></g></g>
+        <g transform="translate(367 70)"><g class="pop" style="animation-delay:3.2s"><line y2="-10" stroke="#5A6372" stroke-width="2"/><rect x="-11" y="-32" width="22" height="22" rx="2" fill="#F7C531" stroke="#1B2330"/><path d="M-4 -27 4 -21-4 -15" fill="none" stroke="#111" stroke-width="3.6"/></g></g>
+        <g transform="translate(416 50)"><g class="pop" style="animation-delay:3.4s"><line y2="-10" stroke="#5A6372" stroke-width="2"/><rect x="-11" y="-32" width="22" height="22" rx="2" fill="#F7C531" stroke="#1B2330"/><path d="M-4 -27 4 -21-4 -15" fill="none" stroke="#111" stroke-width="3.6"/></g></g>
+        <!-- speed limit -->
+        <g transform="translate(254 247)"><g class="pop" style="animation-delay:3.6s"><line y2="-12" stroke="#5A6372" stroke-width="2"/><circle cy="-26" r="13" fill="#fff" stroke="#D32F2F" stroke-width="3.6"/><text y="-22" font-size="11" font-weight="700" text-anchor="middle" fill="#111">40</text></g></g>
+        <!-- a car driving -->
+        <g class="tag" style="animation-delay:2.3s">
+          <g><rect x="-10" y="-6" width="20" height="12" rx="3" fill="#E8A33D" stroke="#7A4B05" stroke-width=".8"/><rect x="2" y="-5" width="5" height="10" rx="1.5" fill="#2B3A55" opacity=".7"/>
+            <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" begin="2.3s"><mpath href="#heroRoad"/></animateMotion></g>
+        </g>
+      </svg>
+      <div class="chip" style="left:14px;top:14px;animation-delay:3.8s"><img src="img/rodofur.png" alt=""><div><b>Curve treated by IRC</b>3 chevrons &middot; 1 warning &middot; studs</div></div>
+      <div class="chip" style="right:14px;bottom:14px;animation-delay:4.3s"><img src="img/rodopave.png" alt=""><div><b>Crust: PASS</b>43.42 msa &middot; DBM 115 mm</div></div>
     </div>
   </div>
 </div>
 
 <section>
   <div class="wrap">
-    <h2>Eleven programs, one launcher</h2>
-    <p class="sub">Install only the ones you need. New programs appear in the launcher by themselves. <a href="features.html">See everything they can do &rarr;</a></p>
+    <h2>Twelve programs, one launcher</h2>
+    <p class="sub">Install only the ones you need. Every program page has a live drawing you can try right there. <a href="features.html">See everything they can do &rarr;</a></p>
     <div class="grid">
       <a class="card prog" href="rodofur.html" style="--p:#1F4E8C">
         <div class="head"><img src="img/rodofur.png" alt=""><div><div class="name">Rodo Furnish</div><h3>Road Furnishing Plan</h3></div></div>
-        <p>Signs, markings, studs, stones and crash barriers placed by IRC:67, IRC:35 and IRC:119. Drawings and quantities.</p>
-        <span class="more">More about Rodo Furnish &rarr;</span>
+        <p>Signs, markings, studs, stones and crash barriers placed by IRC:67, IRC:35 and IRC:119, with a placing proforma. Drawings and quantities.</p>
+        <span class="more">Drag signs onto a curve</span>
       </a>
       <a class="card prog" href="rodolsection.html" style="--p:#C2571A">
         <div class="head"><img src="img/rodolsection.png" alt=""><div><div class="name">Rodo L Section</div><h3>L-Section</h3></div></div>
         <p>O.G.L. against F.R.L. along the road, from the level sheet or a cross-section survey; scales worked out for you.</p>
-        <span class="more">More about Rodo L Section &rarr;</span>
+        <span class="more">Drag the road levels</span>
       </a>
       <a class="card prog" href="rodotsection.html" style="--p:#2E7D4F">
-        <div class="head"><img src="img/rodotsection.png" alt=""><div><div class="name">Rodo Draw</div><h3>TCS, Cross-Section, Bar Chart</h3></div></div>
-        <p>Typical Cross Section, Cross-Section and Area, and the construction Bar Chart.</p>
-        <span class="more">More about Rodo Draw &rarr;</span>
+        <div class="head"><img src="img/rodotsection.png" alt=""><div><div class="name">Rodo Draw</div><h3>Cross-Sections &amp; Drawings</h3></div></div>
+        <p>Many cross-sections on a sheet with the area table from Excel, the Typical Cross Section, culvert drawings and the Bar Chart.</p>
+        <span class="more">Slide along the road</span>
       </a>
-      <a class="card prog" href="rodospec.html" style="--p:#5B3FA0">
-        <div class="head"><img src="img/rodospec.png" alt=""><div><div class="name">Rodo Spec</div><h3>Specification Builder</h3></div></div>
-        <p>Import the BOQ, get every item matched to its specification, and make the tender specification in Word.</p>
-        <span class="more">More about Rodo Spec &rarr;</span>
+      <a class="card prog" href="rodopave.html" style="--p:#6D4C2F">
+        <div class="head"><img src="img/rodopave.png" alt=""><div><div class="name">Rodo Pave <span class="badge new">New</span></div><h3>Pavement &amp; Crust Design</h3></div></div>
+        <p>IRC:37 flexible pavement with layered elastic analysis like IITPAVE, rural roads (IRC:SP:72), rigid pavement (IRC:58) and layer analysis.</p>
+        <span class="more">Drag the layer thicknesses</span>
+      </a>
+      <a class="card prog" href="rodotest.html" style="--p:#5C6B7A">
+        <div class="head"><img src="img/rodotest.png" alt=""><div><div class="name">Rodo Test <span class="badge new">New</span></div><h3>Material Testing</h3></div></div>
+        <p>45 lab tests by IS codes: soil, aggregate, sand, cement, concrete, steel, bitumen, brick, paver blocks, mixes. Working, PASS / FAIL, proforma.</p>
+        <span class="more">Try a sieve analysis</span>
       </a>
       <a class="card prog" href="rodotraffic.html" style="--p:#0E7C86">
         <div class="head"><img src="img/rodotraffic.png" alt=""><div><div class="name">Rodo Traffic</div><h3>Traffic Census &amp; Axle Load</h3></div></div>
         <p>TC SK 1 register, ADT, PCU, VDF and design traffic in MSA, with Excel tables and a Word report.</p>
-        <span class="more">More about Rodo Traffic &rarr;</span>
-      </a>
-      <a class="card prog" href="rodopic.html" style="--p:#6B7A1E">
-        <div class="head"><img src="img/rodopic.png" alt=""><div><div class="name">Rodo Pic</div><h3>Photo Report</h3></div></div>
-        <p>Drop your site photos and get A4 pages with chainage, GPS and time under each, in Word and PDF.</p>
-        <span class="more">More about Rodo Pic &rarr;</span>
-      </a>
-      <a class="card prog" href="rodopdf.html" style="--p:#A8322D">
-        <div class="head"><img src="img/rodopdf.png" alt=""><div><div class="name">Rodo PDF</div><h3>PDF Tools</h3></div></div>
-        <p>Merge, split, re-arrange, number and watermark PDFs; pictures to PDF and back &ndash; offline, on your own PC.</p>
-        <span class="more">More about Rodo PDF &rarr;</span>
-      </a>
-      <a class="card prog" href="rodoplanner.html" style="--p:#B07A0C">
-        <div class="head"><img src="img/rodoplanner.png" alt=""><div><div class="name">Rodo Plan</div><h3>Works Planner</h3></div></div>
-        <p>Ongoing works with status and progress, a month calendar and a to-do list &ndash; see what is late at a glance.</p>
-        <span class="more">More about Rodo Plan &rarr;</span>
+        <span class="more">Drag the traffic targets</span>
       </a>
       <a class="card prog" href="rodoplotter.html" style="--p:#7A3E6E">
-        <div class="head"><img src="img/rodoplotter.png" alt=""><div><div class="name">Rodo Plotter</div><h3>Rodo Plotter</h3></div></div>
-        <p>Survey points to a ground model and cross-sections &ndash; for Rodo Draw, Rodo L Section and AutoCAD.</p>
-        <span class="more">More about Rodo Plotter &rarr;</span>
+        <div class="head"><img src="img/rodoplotter.png" alt=""><div><div class="name">Rodo Plotter</div><h3>Survey to Cross-Sections</h3></div></div>
+        <p>Survey points to a ground model, cross-sections, road levels, contours and volumes &ndash; for Rodo Draw, Rodo L Section and AutoCAD.</p>
+        <span class="more">Move a survey point</span>
+      </a>
+      <a class="card prog" href="rodospec.html" style="--p:#5B3FA0">
+        <div class="head"><img src="img/rodospec.png" alt=""><div><div class="name">Rodo Spec</div><h3>Specification Builder</h3></div></div>
+        <p>Import the BOQ, get every item matched to its specification, and make the tender specification in Word.</p>
+        <span class="more">Watch a BOQ item match</span>
       </a>
       <a class="card prog" href="rodoexcess.html" style="--p:#2B3A55">
         <div class="head"><img src="img/rodoexcess.png" alt=""><div><div class="name">Rodo Excess</div><h3>Excess Proposal</h3></div></div>
         <p>Schedule B in, the excess / saving proposal out: up to and above 30 %, saving, CE / SE / EE statements in Excel.</p>
-        <span class="more">More about Rodo Excess &rarr;</span>
+        <span class="more">Move the tender %</span>
       </a>
-      <a class="card prog" href="rodopave.html" style="--p:#6D4C2F">
-        <div class="head"><img src="img/rodopave.png" alt=""><div><div class="name">Rodo Pave <span class="badge">New</span></div><h3>Pavement &amp; Crust Design</h3></div></div>
-        <p>Flexible pavement by IRC:37-2018 for every road category: msa, CBR, layered elastic analysis like IITPAVE, fatigue and rutting checks, thinnest safe DBM.</p>
-        <span class="more">More about Rodo Pave &rarr;</span>
+      <a class="card prog" href="rodopic.html" style="--p:#6B7A1E">
+        <div class="head"><img src="img/rodopic.png" alt=""><div><div class="name">Rodo Pic</div><h3>Photo Report</h3></div></div>
+        <p>Drop your site photos and get A4 pages with chainage, GPS and time under each, in Word and PDF.</p>
+        <span class="more">Drag photos onto a page</span>
       </a>
-      <a class="card prog soon" href="features.html" style="--p:#5C6B7A">
-        <div class="head"><img src="img/rodotest.png" alt=""><div><div class="name">Rodo Test <span class="badge">Coming soon</span></div><h3>Material Testing</h3></div></div>
-        <p>The next Rodo program. It will appear in the launcher by itself when it is ready.</p>
-        <span class="more">Coming soon</span>
+      <a class="card prog" href="rodopdf.html" style="--p:#A8322D">
+        <div class="head"><img src="img/rodopdf.png" alt=""><div><div class="name">Rodo PDF</div><h3>PDF Tools</h3></div></div>
+        <p>Merge, split, re-arrange, number and watermark PDFs; pictures to PDF and back &ndash; offline, on your own PC.</p>
+        <span class="more">Re-order pages</span>
       </a>
-      <a class="card prog" href="download.html">
-        <div class="head"><img src="rodo.png" alt=""><div><div class="name">Rodo Launcher</div><h3>Start here</h3></div></div>
-        <p>The one small download. It installs, opens and updates every Rodo program for you.</p>
-        <span class="more">How to install &rarr;</span>
+      <a class="card prog" href="rodoplanner.html" style="--p:#B07A0C">
+        <div class="head"><img src="img/rodoplanner.png" alt=""><div><div class="name">Rodo Plan</div><h3>Works Planner</h3></div></div>
+        <p>Ongoing works with status and progress, a month calendar and a to-do list &ndash; see what is late at a glance.</p>
+        <span class="more">Plan a week</span>
       </a>
     </div>
   </div>
@@ -135,12 +162,12 @@
     <h2>Made for the office, not the lab</h2>
     <p class="sub">Every Rodo program is built around the forms and drawings a highway office already makes.</p>
     <div class="grid">
-      <div class="card"><h3>To IRC and MoRTH</h3><p>Sign sizes, marking widths, PCU factors, VDF and specification clauses follow the codes, with the clause shown where it matters.</p></div>
-      <div class="card"><h3>Works offline</h3><p>Everything runs on your PC. The internet is only needed to install and update. Your projects never leave your computer.</p></div>
-      <div class="card"><h3>Ready-to-submit output</h3><p>Word, Excel, PDF and AutoCAD files with your department, division and officers' stamps on them.</p></div>
-      <div class="card"><h3>Easy screens</h3><p>Big clear buttons, one job per page, light or dark like Windows. No training needed.</p></div>
-      <div class="card"><h3>Always up to date</h3><p>When a new version is out the launcher shows Update. Your projects and settings are kept.</p></div>
-      <div class="card"><h3>Nothing else to install</h3><p>No .NET, no Office add-ins, no administrator password. Everything the programs need comes with them.</p></div>
+      <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div><h3>To IRC, MoRTH and IS</h3><p>Sign sizes, marking widths, PCU factors, VDF, test limits and specification clauses follow the codes, with the clause shown where it matters.</p></div>
+      <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Works offline</h3><p>Everything runs on your PC. The internet is only needed to install and update. Your projects never leave your computer.</p></div>
+      <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/></svg></div><h3>Ready-to-submit output</h3><p>Word, Excel, PDF and AutoCAD files with your department, division and officers' stamps on them.</p></div>
+      <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="18" rx="1.5"/><path d="M13 7h8M13 12h8M13 17h5"/></svg></div><h3>Easy screens</h3><p>The left panel folds away for more room, every preview zooms and pans, and the parts of a page open with + and &minus;.</p></div>
+      <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div><h3>Always up to date</h3><p>When a new version is out the launcher shows Update. Your projects and settings are kept.</p></div>
+      <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Opens at once</h3><p>Click a program in the launcher and it opens straight away, with its start-up steps shown while it loads.</p></div>
     </div>
   </div>
 </section>
@@ -150,14 +177,14 @@
     <h2>What you can do with Rodo</h2>
     <p class="sub">The everyday jobs of a road division, each done in minutes.</p>
     <div class="grid">
-      <div class="card"><h3>Prepare an estimate</h3><p>L-Section, cross-sections and areas, typical cross section, crust design and the furnishing plan with its quantities.</p></div>
-      <div class="card"><h3>Design the pavement</h3><p>Design traffic in msa from the census, then the crust by IRC:37 with fatigue and rutting checked.</p></div>
-      <div class="card"><h3>Use the survey</h3><p>Total station points to a ground model, sections, road levels, contours, earthwork and mass haul.</p></div>
-      <div class="card"><h3>Make the tender papers</h3><p>The specification from the BOQ in Word, with the basis of every item.</p></div>
-      <div class="card"><h3>Run the work</h3><p>Excess / saving proposals, site photo reports with chainage, and a planner for every ongoing work.</p></div>
-      <div class="card"><h3>Handle the paperwork</h3><p>Merge, split, number and stamp PDFs, all offline.</p></div>
+      <div class="card feat"><h3>Prepare an estimate</h3><p>L-Section, cross-sections and areas, typical cross section, crust design and the furnishing plan with its quantities.</p></div>
+      <div class="card feat"><h3>Design the pavement</h3><p>Design traffic in msa from the census, then the crust by IRC:37, IRC:SP:72 or IRC:58 with every check shown.</p></div>
+      <div class="card feat"><h3>Test the materials</h3><p>Soil, aggregate, sand, cement, concrete, steel and bitumen tests with the working, PASS / FAIL and a blank proforma.</p></div>
+      <div class="card feat"><h3>Use the survey</h3><p>Total station points to a ground model, sections, road levels, contours, earthwork and mass haul.</p></div>
+      <div class="card feat"><h3>Make the tender papers</h3><p>The specification from the BOQ in Word, with the basis of every item.</p></div>
+      <div class="card feat"><h3>Run the work</h3><p>Excess / saving proposals, site photo reports with chainage, PDF tools and a planner for every ongoing work.</p></div>
     </div>
-    <p style="margin-top:20px"><a class="btn ghost" href="features.html">See every feature, program by program</a></p>
+    <p style="margin-top:22px"><a class="btn ghost" href="features.html">See every feature, program by program</a></p>
   </div>
 </section>
 
@@ -180,7 +207,7 @@
       <h4>Products</h4>
         <a href="rodofur.html">Rodo Furnish &middot; Road Furnishing Plan</a>
         <a href="rodolsection.html">Rodo L Section &middot; L-Section</a>
-        <a href="rodotsection.html">Rodo XSection &middot; TCS, Cross-Section, Bar Chart</a>
+        <a href="rodotsection.html">Rodo Draw &middot; Cross-Sections, TCS, Culverts, Bar Chart</a>
         <a href="rodospec.html">Rodo Spec &middot; Specification Builder</a>
         <a href="rodotraffic.html">Rodo Traffic &middot; Traffic Census &amp; Axle Load</a>
         <a href="rodopic.html">Rodo Pic &middot; Photo Report</a>
@@ -189,10 +216,13 @@
         <a href="rodoexcess.html">Rodo Excess &middot; Excess Proposal</a>
         <a href="rodoplotter.html">Rodo Plotter &middot; Survey to Cross-Sections</a>
         <a href="rodopave.html">Rodo Pave &middot; Pavement Design</a>
+        <a href="rodotest.html">Rodo Test &middot; Material Testing</a>
     </div>
     <div>
       <h4>Rodo</h4>
         <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="features.html">What it can do</a>
         <a href="download.html">Download</a>
         <a href="about.html">About</a>
     </div>
