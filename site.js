@@ -72,7 +72,7 @@
       Array.prototype.forEach.call(items, function (el) {
         // cards in one grid come in one after the other
         var p = el.parentElement, i = p ? Array.prototype.indexOf.call(p.children, el) : 0;
-        if (el.classList.contains('card')) el.style.transitionDelay = Math.min(i, 8) * 60 + 'ms';
+        if (el.classList.contains('card')) el.style.animationDelay = Math.min(i, 8) * 60 + 'ms';
         el.classList.add('rv'); io.observe(el);
       });
       // safety net: a hidden or throttled page may not report intersections -- never leave content invisible
