@@ -308,8 +308,9 @@ table.facts td:first-child { font-weight: 600; white-space: nowrap; }
 .tablewrap { overflow-x: auto; }
 
 /* ---- scroll reveal (only when JS runs; html.js is set in the head) ---- */
-html.js .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-html.js .rv.in { opacity: 1; transform: none; }
+/* 2026-12-23: NOTHING is ever hidden while it waits to glide in (cards below the first row stayed invisible: "only two products open") */
+html.js .rv.in { animation: rise .6s var(--ease) backwards; }
+@keyframes rise { from { transform: translateY(18px); } }
 
 @media (max-width: 900px) {
   .hero .wrap { grid-template-columns: 1fr; }
@@ -340,6 +341,5 @@ html.js .rv.in { opacity: 1; transform: none; }
 /* calm version: no moving parts */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
-  html.js .rv { opacity: 1; transform: none; }
   .scene .road-draw { stroke-dashoffset: 0; } .scene .pop { transform: none; } .scene .tag, .scene .chip { opacity: 1; }
 }
