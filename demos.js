@@ -1073,7 +1073,7 @@
      ===================================================================================================== */
   demos.pave = function (root) {
     var F = frame(root, 'Drag a layer to make it thicker or thinner', 'An indicative IRC:37 check of the two strains. Rodo Pave itself works them out by full layered elastic analysis.');
-    var L = [{ n: 'BC', h: 40, min: 25, max: 50, col: '#2A2A2A' }, { n: 'DBM', h: 115, min: 50, max: 200, col: '#4A3B33' }, { n: 'WMM', h: 250, min: 150, max: 300, col: '#9A8F83' }, { n: 'GSB', h: 200, min: 150, max: 300, col: '#CDB58A' }];
+    var L = [{ n: 'BC', h: 40, min: 25, max: 50, col: '#2A2A2A' }, { n: 'DBM', h: 110, min: 50, max: 200, col: '#4A3B33' }, { n: 'WMM', h: 250, min: 150, max: 300, col: '#9A8F83' }, { n: 'GSB', h: 200, min: 150, max: 300, col: '#CDB58A' }];
     var st = { msa: 43.42, cbr: 8, E: 3000 };
     var P = 20000, PR = 0.56, A = Math.sqrt(P / (Math.PI * PR)), SP = 310;
     // vertical / horizontal strain in a half-space (E, nu) at depth z under the IRC dual wheel, by adding up point loads (Boussinesq)
@@ -1097,14 +1097,14 @@
       var Ms = cbr <= 5 ? 10 * cbr : 17.6 * Math.pow(cbr, 0.64), hg = Lh[2] + Lh[3], Mg = 0.2 * Math.pow(hg, 0.45) * Ms, hb = Lh[0] + Lh[1];
       var he = 0.9 * (hb * Math.cbrt(E / Ms) + hg * Math.cbrt(Mg / Ms)), heb = 0.9 * hb * Math.cbrt(E / Mg);
       var ev = 0, et = 0;
-      [0, SP / 4, SP / 2].forEach(function (x) {
+      [0, SP / 2].forEach(function (x) {
         ev = Math.max(ev, strains(Ms, 0.35, he, x).ez);
         var s = strains(Mg, 0.35, heb, x); et = Math.max(et, -Math.min(s.ex, s.ey));
       });
       return { ev: ev * KV, et: et * KT, Ms: Ms, Mg: Mg };
     }
-    // tuned once so that the standard case (BC 40, DBM 115, WMM 250, GSB 200, CBR 8, VG40) gives Rodo Pave's layered answer (180.1 / 295.9 microstrain)
-    (function () { var r = analyse([40, 115, 250, 200], 8, 3000); KV = 295.9e-6 / r.ev; KT = 180.1e-6 / r.et; })();
+    // tuned once so that the standard case (BC 40, DBM 110, WMM 250, GSB 200, CBR 8, VG40) gives Rodo Pave's layered answer (182.6 / 303.9 microstrain)
+    (function () { var r = analyse([40, 110, 250, 200], 8, 3000); KV = 303.9e-6 / r.ev; KT = 182.6e-6 / r.et; })();
     var row = H('div', 'row', F.body), left = H('div', 'grow', row), side = H('div', 'side', row);
     left.style.flex = '0 1 330px'; side.style.flex = '1 1 320px';
     var svg = S('svg', { viewBox: '0 0 330 430', role: 'img', 'aria-label': 'The pavement layers; drag a layer edge' }, left);
@@ -1121,7 +1121,7 @@
       for (var h = 50; h <= 200; h += 5) { L[1].h = h; if (calc(true)) break; }
       calc(); snd('ok');
     });
-    button(F.tools, 'Reset', '', function () { L[0].h = 40; L[1].h = 115; L[2].h = 250; L[3].h = 200; st.msa = 43.42; st.cbr = 8; sMsa.set(43.42); sCbr.set(8); calc(); snd('remove'); });
+    button(F.tools, 'Reset', '', function () { L[0].h = 40; L[1].h = 110; L[2].h = 250; L[3].h = 200; st.msa = 43.42; st.cbr = 8; sMsa.set(43.42); sCbr.set(8); calc(); snd('remove'); });
     var SC = 0.55, X0 = 70, W = 170, Y0 = 30;
     // built once; drawStack() only moves things, so a layer being dragged keeps the pointer
     S('rect', { width: 330, height: 430, fill: '#fff' }, svg);
