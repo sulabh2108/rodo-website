@@ -1326,6 +1326,101 @@
     if (!calm) whenVisible(root, function (vis) { if (vis && !run) { run = true; last = performance.now(); requestAnimationFrame(step); } else if (!vis) run = false; });
   };
 
+  /* =====================================================================================================
+     RODO GAMES -- Layer Drop, played on the page: one button, drop each pavement layer exactly on the last
+     ===================================================================================================== */
+  demos.layerdrop = function (root) {
+    var F = frame(root, 'Play Layer Drop', 'Press Drop, click the picture, or press Space. What hangs over breaks off. Three perfect layers in a row make the road wider.');
+    var cv = H('canvas', '', F.body), c = cv.getContext('2d'), W = root.clientWidth < 600 ? 600 : 960, HH = 460, U = W < 960 ? 52 : 64, T = 26;
+    cv.style.cssText = 'display:block;width:100%;height:auto;border-radius:12px;cursor:pointer;touch-action:manipulation';
+    cv.tabIndex = 0; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Layer Drop: a sliding road layer over a stack of layers. Space drops it.');
+    var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = HH * dpr;
+    var line = H('div', '', F.body); line.style.cssText = 'margin-top:10px;font-size:14px;color:var(--muted);min-height:22px'; line.setAttribute('aria-live', 'polite');
+    var go = button(F.tools, 'Play', 'main', function () { act(); cv.focus({ preventScroll: true }); });
+    var K = [
+      { n: 'Subgrade', c: '#8A5A34', t: '#fff', say: 'Subgrade: the compacted soil that carries everything above it.' },
+      { n: 'GSB', c: '#B99A6B', t: '#2A2118', say: 'GSB, granular sub-base: lets water drain out of the road.' },
+      { n: 'WMM', c: '#8F979F', t: '#16191C', say: 'WMM, wet mix macadam: crushed stone that spreads the load.' },
+      { n: 'DBM', c: '#3E4348', t: '#fff', say: 'DBM, dense bituminous macadam: the strong bituminous layer.' },
+      { n: 'BC', c: '#1E2226', t: '#fff', say: 'BC, bituminous concrete: the smooth top that wheels run on.' }];
+    var st, mode = 'start', best = 0, last = 0, on = false, cam = 0, word = '', wordT = 0, bits = [];
+    try { best = +localStorage.getItem('rodo-layerdrop') || 0; } catch (e) { }
+    function fresh() { st = { L: [{ x: 0, w: 6, k: 0 }], score: 0, row: 0, roads: 0, t: 0 }; cam = 0; bits = []; word = ''; aim(); }
+    function top() { return st.L[st.L.length - 1]; }
+    function aim() { var n = st.L.length; st.mv = { w: top().w, k: n % 5, from: n % 2 ? -1 : 1, t: 0, sp: Math.min(6.6, 2.6 + n * .09) }; }
+    function mx() { var span = 6.2, p = st.mv.t * st.mv.sp, u = p % (4 * span); return st.mv.from * (u < 2 * span ? span - u : u - 3 * span); }
+    function say(s) { word = s; wordT = 1.1; }
+    function drop() {
+      var a = top(), x = mx(), d = x - a.x, w = a.w - Math.abs(d), n = st.L.length, k = st.mv.k;
+      if (w <= .12) { bits.push({ x: x, w: a.w, y: n, k: k, v: 0 }); over(); return; }
+      if (Math.abs(d) <= .12) {
+        st.row++; var g = 10 + 5 * Math.min(10, st.row), nw = a.w, nx = a.x;
+        if (st.row % 3 === 0 && nw < 6) { nw = Math.min(6, nw + .5); say('Perfect x ' + st.row + ', wider'); } else say('Perfect x ' + st.row);
+        st.score += g; st.L.push({ x: nx, w: nw, k: k }); snd('ok');
+      } else {
+        st.row = 0; st.score += 10; var nx2 = a.x + d / 2;
+        st.L.push({ x: nx2, w: w, k: k }); bits.push({ x: d > 0 ? nx2 + w / 2 + Math.abs(d) / 2 : nx2 - w / 2 - Math.abs(d) / 2, w: Math.abs(d), y: n, k: k, v: 0 }); snd('drop');
+      }
+      line.textContent = K[k].say;
+      if (k === 4) { st.roads++; st.score += 100; say('Road ' + st.roads + ' finished  +100'); }
+      aim();
+    }
+    function over() {
+      mode = 'end'; snd('bad'); var nb = st.score > best; if (nb) { best = st.score; try { localStorage.setItem('rodo-layerdrop', best); } catch (e) { } }
+      go.textContent = 'Play again'; st.isBest = nb;
+      line.textContent = st.score + ' points, ' + (st.L.length - 1) + (st.L.length === 2 ? ' layer, ' : ' layers, ') + st.roads + (st.roads === 1 ? ' road' : ' roads') + ' finished. Rollers, wide pavers and hot mix that cools down wait in the full game.';
+    }
+    var ended = 0;
+    function act() {
+      if (mode === 'play') { drop(); if (mode === 'end') ended = performance.now(); return; }
+      if (mode === 'end' && performance.now() - ended < 350) return;       // a late press is not a new game
+      fresh(); mode = 'play'; go.textContent = 'Drop'; line.textContent = 'The subgrade is ready. Lay the GSB on it.'; wake();
+    }
+    cv.addEventListener('pointerdown', function (e) { if (e.button) return; e.preventDefault(); cv.focus({ preventScroll: true }); act(); });
+    cv.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) act(); } });
+    function yOf(i) { return HH - 70 - (i + 1) * T + cam * T; }
+    function slab(x, y, w, k, a) {
+      var X = W / 2 + (x - w / 2) * U, V = w * U; c.globalAlpha = a === undefined ? 1 : a;
+      c.fillStyle = K[k].c; c.fillRect(X, y, V, T); c.fillStyle = 'rgba(0,0,0,.22)'; c.fillRect(X, y + T - 4, V, 4);
+      if (k === 4) { c.fillStyle = '#fff'; for (var q = 12; q < V - 20; q += 44) c.fillRect(X + q, y + 2, 22, 3); }
+      if (V > 74) { c.fillStyle = K[k].t; c.font = '600 14px "Segoe UI", system-ui, sans-serif'; c.textAlign = 'center'; c.fillText(K[k].n, X + V / 2, y + T / 2 + 5); }
+      c.globalAlpha = 1;
+    }
+    function text(s, x, y, size, col, al, wt) { c.font = (wt || 700) + ' ' + size + 'px "Segoe UI", system-ui, sans-serif'; c.textAlign = al || 'left'; c.fillStyle = col; c.fillText(s, x, y); }
+    function draw() {
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var g = c.createLinearGradient(0, 0, 0, HH); g.addColorStop(0, '#8CC6EC'); g.addColorStop(1, '#D9ECF7'); c.fillStyle = g; c.fillRect(0, 0, W, HH);
+      c.fillStyle = '#F8E9A8'; c.beginPath(); c.arc(W - 90, 90, 32, 0, 7); c.fill();
+      c.fillStyle = '#A9C3D3'; for (var i = 0; i < 20; i++) { var h = 50 + (i * 37 % 60); c.fillRect(i * 50, HH - 70 - h + cam * 5, 34, h + 60); }
+      c.fillStyle = '#6E9E52'; c.fillRect(0, HH - 70 + cam * T, W, HH);
+      st.L.forEach(function (l, i) { var y = yOf(i); if (y < HH + T) slab(l.x, y, l.w, l.k); });
+      bits.forEach(function (b) { slab(b.x, yOf(b.y) + b.v, b.w, b.k, Math.max(0, 1 - b.v / 320)); });
+      if (mode === 'play') { var y = yOf(st.L.length) - 16; slab(mx(), y, st.mv.w, st.mv.k); }
+      c.fillStyle = 'rgba(28,36,44,.86)'; c.fillRect(16, 16, 168, 74);
+      text(String(st.score), 30, 50, 28, '#fff'); text('Layer ' + (st.L.length - 1) + '   Best ' + best, 30, 76, 14, '#D5DCE2', 'left', 500);
+      if (wordT > 0) { c.lineWidth = 4; c.strokeStyle = 'rgba(20,28,36,.75)'; c.font = '700 26px "Segoe UI", system-ui, sans-serif'; c.textAlign = 'center'; c.strokeText(word, W / 2, 70); text(word, W / 2, 70, 26, '#FFE27A', 'center'); }
+      if (mode !== 'play') {
+        c.fillStyle = 'rgba(255,255,255,.94)'; c.fillRect(W / 2 - 230, 128, 460, 128);
+        text(mode === 'start' ? 'Layer Drop' : st.score + ' points' + (st.isBest ? ', your best!' : ''), W / 2, 178, 30, '#1C242C', 'center');
+        text(mode === 'start' ? 'Click, tap or press Play' : 'Click, tap or press Play again', W / 2, 218, 18, '#5B6670', 'center', 500);
+      }
+    }
+    function tick(t) {
+      if (!on) return;
+      var dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+      if (mode === 'play') st.mv.t += dt;
+      wordT -= dt; cam += (Math.max(0, st.L.length - 7) - cam) * Math.min(1, dt * 7);
+      bits.forEach(function (b) { b.v += (60 + b.v * 4) * dt; }); bits = bits.filter(function (b) { return b.v < 320; });
+      draw();
+      if (mode === 'play' || bits.length || wordT > 0) requestAnimationFrame(tick); else on = false;   // a quiet page costs nothing
+    }
+    var seen = true;
+    function wake() { if (!on && seen) { on = true; last = performance.now(); requestAnimationFrame(tick); } }
+    fresh(); draw();
+    whenVisible(root, function (v) { seen = v; if (!v) on = false; else if (mode === 'play') wake(); });
+    root.play = { act: act, x: mx, wait: function (s) { st.mv.t += s; draw(); }, state: function () { return { mode: mode, score: st.score, layers: st.L.length - 1, top: top().x, w: top().w }; } };   // for the site's own checks
+  };
+
   /* ================= start every demo on the page ================= */
   function boot() {
     Array.prototype.forEach.call(document.querySelectorAll('.demo[data-demo]'), function (root) {
