@@ -1261,6 +1261,71 @@
     calc();
   };
 
+  /* =====================================================================================================
+     RODO GAMES -- a car on a curve: speed, radius, superelevation; above f 0.15 it slides outwards
+     ===================================================================================================== */
+  demos.games = function (root) {
+    var F = frame(root, 'How fast can you take this curve?', 'Move the speed, the radius and the superelevation. The design uses a side friction of only 0.15; above it the car slides to the outer side.');
+    var row = H('div', 'row', F.body), left = H('div', 'grow', row), side = H('div', 'side', row);
+    var svg = S('svg', { viewBox: '0 0 640 360', role: 'img', 'aria-label': 'A car driving round a curve' }, left);
+    S('rect', { width: 640, height: 360, fill: '#DDEBD3', rx: 12 }, svg);
+    var g = S('g', null, svg), car = S('g', null, svg);
+    S('ellipse', { rx: 20, ry: 11, cx: 2, cy: 3, fill: 'rgba(0,0,0,.22)' }, car);
+    S('rect', { x: -19, y: -9, width: 38, height: 18, rx: 6, fill: '#E0218A' }, car);
+    S('rect', { x: -8, y: -7, width: 16, height: 14, rx: 3, fill: '#22303C' }, car);
+    S('rect', { x: 15, y: -8, width: 4, height: 5, rx: 1, fill: '#FFF3C4' }, car); S('rect', { x: 15, y: 3, width: 4, height: 5, rx: 1, fill: '#FFF3C4' }, car);
+    var v = 80, r = 150, e = 7, pos = 0, out = 0, off = 0, last = 0, run = false;
+    var badge = H('div', '', side); badge.style.marginBottom = '10px';
+    slider(side, 'Speed', 20, 140, 5, v, function (x) { return x + ' km/h'; }, function (x) { v = x; calc(); });
+    slider(side, 'Radius', 30, 600, 10, r, function (x) { return x + ' m'; }, function (x) { r = x; road(); calc(); });
+    slider(side, 'Superelevation', 0, 10, 0.5, e, function (x) { return x + ' %'; }, function (x) { e = x; calc(); });
+    var sum = H('div', '', side); sum.style.fontSize = '13.5px'; sum.style.color = 'var(--muted)';
+    // the road: a straight, an arc bending to the right, a straight; the arc on screen gets tighter with the radius
+    var W = 74, arcR = 200, C, L1 = 210, LA, L;
+    function at(s) {
+      if (s < L1) return { x: -30 + s, y: 84, a: 0 };
+      if (s < L1 + LA) { var t = (s - L1) / arcR; return { x: C.x + arcR * Math.sin(t), y: C.y - arcR * Math.cos(t), a: t }; }
+      return { x: C.x + arcR, y: C.y + (s - L1 - LA), a: Math.PI / 2 };
+    }
+    function path(d) { var str = ''; for (var s = 0; s <= L; s += 6) { var p = at(s); str += (str ? 'L' : 'M') + fx(p.x + Math.sin(p.a) * d, 1) + ' ' + fx(p.y - Math.cos(p.a) * d, 1); } return str; }
+    function road() {
+      arcR = 90 + (r - 30) / 570 * 170; C = { x: -30 + L1, y: 84 + arcR }; LA = arcR * Math.PI / 2; L = L1 + LA + Math.max(40, 400 - C.y);
+      g.innerHTML = '';
+      S('path', { d: path(0), fill: 'none', stroke: '#B79F78', 'stroke-width': W + 22 }, g);
+      S('path', { d: path(0), fill: 'none', stroke: '#565A60', 'stroke-width': W }, g);
+      S('path', { d: path(W / 2 - 4), fill: 'none', stroke: '#fff', 'stroke-width': 2 }, g); S('path', { d: path(4 - W / 2), fill: 'none', stroke: '#fff', 'stroke-width': 2 }, g);
+      S('path', { d: path(0), fill: 'none', stroke: '#F6C915', 'stroke-width': 2.5 }, g);
+      for (var k = 0; k < 5; k++) { var p = at(L1 + LA * (k + .5) / 5), q = { x: p.x + Math.sin(p.a) * (W / 2 + 24), y: p.y - Math.cos(p.a) * (W / 2 + 24) }, c = S('g', { transform: 'translate(' + fx(q.x, 1) + ',' + fx(q.y, 1) + ') rotate(' + fx(p.a * 57.3, 1) + ')' }, g); S('rect', { x: -9, y: -9, width: 18, height: 18, rx: 2, fill: '#F6C915' }, c); S('path', { d: 'M-4 -5 2 0 -4 5', fill: 'none', stroke: '#111', 'stroke-width': 3 }, c); }
+    }
+    function need() { return Math.max(0, v * v / (127 * r) - e / 100); }
+    function calc() {
+      var f = need(), safe = Math.sqrt(127 * r * (e / 100 + .15)), least = v * v / (127 * (e / 100 + .15)), ok = f <= .1505;
+      badge.innerHTML = '<span class="badge2 ' + (ok ? 'ok' : 'no') + '" style="font-size:16px">' + (ok ? 'SAFE' : f > .3 ? 'SLIDES OFF' : 'TOO FAST') + '</span> <b style="margin-left:6px">f = ' + fx(f, 2) + '</b> <span style="font-size:13px;color:var(--muted)">(design 0.15)</span>';
+      sum.innerHTML = 'Safe speed on this curve: <b>' + Math.floor(safe) + ' km/h</b><br>Least radius for ' + v + ' km/h: <b>' + Math.ceil(least) + ' m</b><br>f = V&sup2; / 127R &minus; e';
+      if (calc.last !== undefined && calc.last !== ok) snd(ok ? 'ok' : 'bad'); calc.last = ok;
+    }
+    function put() {
+      var p = at(pos), d = W / 4 + off;                       // keep left = the outer lane of a right-hand bend
+      car.setAttribute('transform', 'translate(' + fx(p.x + Math.sin(p.a) * d, 1) + ',' + fx(p.y - Math.cos(p.a) * d, 1) + ') rotate(' + fx(p.a * 57.3 - Math.min(28, off * .5), 1) + ')');
+    }
+    function step(t) {
+      if (!run) return;
+      var dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+      if (out > 0) { out -= dt; if (out <= 0) { pos = 0; off = 0; } }
+      else {
+        pos += (60 + v * 1.7) * dt;
+        var on = pos > L1 && pos < L1 + LA, f = need();
+        if (on && f > .15) off += (f - .15) * 420 * dt; else if (!on) off = Math.max(0, off - 40 * dt);
+        if (off > W * .75) { out = 1.1; snd('bad'); }
+        if (pos > L) { pos = 0; off = 0; }
+      }
+      put();
+      requestAnimationFrame(step);
+    }
+    road(); calc(); pos = L1 + LA * .35; put();
+    if (!calm) whenVisible(root, function (vis) { if (vis && !run) { run = true; last = performance.now(); requestAnimationFrame(step); } else if (!vis) run = false; });
+  };
+
   /* ================= start every demo on the page ================= */
   function boot() {
     Array.prototype.forEach.call(document.querySelectorAll('.demo[data-demo]'), function (root) {
