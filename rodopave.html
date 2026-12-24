@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rodo Pave - Pavement and crust design by IRC - Rodo</title>
-<meta name="description" content="Rodo Pave designs road crust by IRC: flexible pavement by IRC:37-2018 with layered elastic analysis like IITPAVE, rural roads by IRC:SP:72, rigid pavement by the IRC:58 approach, and a layer analysis screen - offline.">
+<meta name="description" content="Rodo Pave designs road crust by IRC: flexible pavement by IRC:37-2018 with layered elastic analysis like IITPAVE, rural roads by IRC:SP:72, rigid pavement by IRC:58-2015, rural concrete by IRC:SP:62 and layer analysis, with a full design report in Word and PDF - offline.">
 <link rel="icon" type="image/png" href="rodo.png">
 <meta name="theme-color" content="#F6F7F9">
 <link rel="stylesheet" href="style.css?v=657686ff">
 <style>:root { --p: #6D4C2F; }</style>
 <script>document.documentElement.className += ' js';</script>
 <script src="site.js?v=db9f6917" defer></script>
-<script src="demos.js?v=22650460" defer></script>
+<script src="demos.js?v=7089b72c" defer></script>
 </head>
 <body class="pg">
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -38,7 +38,7 @@
       <div class="kicker">Rodo Pave &middot; new</div>
       <h1>Pavement and crust design by IRC</h1>
       <p class="lead">Flexible pavement by IRC:37-2018 with its own layered elastic analysis (the method IITPAVE uses), rural roads by
-        IRC:SP:72, rigid pavement by the IRC:58 approach and a free layer analysis &ndash; with PDF and Excel reports, on your own PC, offline.</p>
+        IRC:SP:72, concrete roads by IRC:58 and IRC:SP:62 &ndash; with a full design report in Word and PDF, on your own PC, offline.</p>
       <div class="btns"><a class="btn prog-btn" href="download.html">Get Rodo Pave</a><a class="btn ghost" href="features.html#rodopave">Everything it does</a></div>
     </div>
   </div>
@@ -52,28 +52,55 @@
 
 <section>
   <div class="wrap">
-    <h2>Four screens</h2>
+    <h2>A full design report in one click</h2>
+    <p class="sub">Every design screen writes the complete report as per IRC &ndash; a Word file and a PDF together, ready to check, sign and submit.</p>
+    <div class="grid two">
+      <div class="card"><h3>The design</h3><ul class="ticks">
+        <li><b>Summary</b> with the recommended crust, the checks and a drawing to scale.</li>
+        <li><b>Traffic, subgrade and layer moduli</b> with the sums written out.</li>
+        <li><b>Strain checks</b> against the allowed values, and the analysis print-out in IITPAVE style.</li>
+        <li><b>Other thicknesses and other compositions</b> of the code, compared.</li>
+      </ul></div>
+      <div class="card"><h3>The work</h3><ul class="ticks">
+        <li><b>Typical cross-section and quantities</b> per km and for the whole length.</li>
+        <li><b>Material gradings and mix requirements</b> by MoRTH.</li>
+        <li><b>Quality control tests and drainage</b>.</li>
+        <li><b>Compliance with the code</b>, clause by clause, and room for the signatures.</li>
+      </ul></div>
+    </div>
+    <figure class="shot" style="margin-top:26px"><div class="bar"><i></i><i></i><i></i><span>Pages of the full report (sample design)</span></div><img src="img/shots/rodopave-report.jpg" alt="Three pages of a Rodo Pave design report: the summary with the crust, the cross-section with quantities, and the compliance table" loading="lazy" width="1500" height="708"></figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Five screens</h2>
     <div class="grid two">
       <div class="card"><h3>Flexible pavement (IRC:37-2018)</h3><ul class="ticks">
         <li><b>Every road category</b> &ndash; Expressway, NH, SH, MDR, rural, urban arterial and collector, each with its usual design life, lane factor and reliability.</li>
-        <li><b>Design traffic in msa</b> from CVPD, growth, design life, lanes and VDF (IRC defaults or your own), or typed straight in.</li>
-        <li><b>Strains by layered elastic analysis</b> under the IRC dual wheel, checked against the exact Boussinesq answer.</li>
-        <li><b>Fatigue and rutting</b> at 80 or 90 % reliability; <b>Find thickness</b> picks the thinnest safe DBM; <b>Compare options</b> side by side.</li>
+        <li><b>Six compositions</b> &ndash; granular, cement treated base and sub-base, crack relief layer or SAMI, and stabilised RAP base.</li>
+        <li><b>Strains by layered elastic analysis</b> under the IRC dual wheel, compared with the code's worked examples and IITPAVE's sample run.</li>
+        <li><b>Fatigue, rutting and the construction check</b> of the sub-base; <b>Find thickness</b> picks the thinnest safe DBM; <b>Compare options</b> side by side.</li>
       </ul></div>
-      <div class="card"><h3>Rural roads (IRC:SP:72)</h3><ul class="ticks">
-        <li><b>Traffic class T1&ndash;T9 and subgrade class S1&ndash;S5</b> worked out from the traffic and the CBR.</li>
-        <li><b>Your office's catalogue sections</b> typed once, then picked by class.</li>
+      <div class="card"><h3>Rural roads (IRC:SP:72-2015)</h3><ul class="ticks">
+        <li><b>Traffic class T1&ndash;T9 and subgrade class S1&ndash;S5</b> worked out from the traffic, the harvest season and the CBR.</li>
+        <li><b>The code's catalogue sections built in</b>, granular and cement treated &ndash; or your own section.</li>
         <li><b>An indicative rutting check</b> and <b>Find sub-base thickness</b>.</li>
       </ul></div>
-      <div class="card"><h3>Rigid pavement (IRC:58 approach)</h3><ul class="ticks">
-        <li><b>k from the CBR</b> or typed, radius of relative stiffness, edge and corner stresses (Westergaard) and warping (Bradbury).</li>
-        <li><b>Fatigue</b> by the IRC:58 equations, with the cumulative fatigue damage.</li>
-        <li><b>Tie bars and dowels</b>, each rule marked where it comes from.</li>
+      <div class="card"><h3>Rigid pavement (IRC:58-2015)</h3><ul class="ticks">
+        <li><b>Bottom-up and top-down cracking</b> from the axle load spectrum, with the cumulative fatigue damage.</li>
+        <li><b>Support</b> from the CBR and the dry lean concrete or sub-base; temperature by zone.</li>
+        <li><b>Dowel and tie bars</b>, a slab and joint plan, and <b>Find slab thickness</b>.</li>
+      </ul></div>
+      <div class="card"><h3>Rural concrete (IRC:SP:62-2014) <span class="badge new">New</span></h3><ul class="ticks">
+        <li><b>Village concrete roads</b> up to 450 commercial vehicles a day.</li>
+        <li><b>Wheel load, temperature and fatigue</b> checks as the code asks for your traffic.</li>
+        <li><b>Joints, sub-base and Find slab thickness</b>.</li>
       </ul></div>
       <div class="card"><h3>Layer analysis</h3><ul class="ticks">
         <li><b>Any number of layers</b>, a single or dual wheel, any points and depths.</li>
         <li><b>Stresses, strains and deflections</b> in a table, like an IITPAVE print.</li>
-        <li><b>Every drawing zooms and pans</b>; every screen saves, opens and reports.</li>
+        <li><b>Every drawing zooms and pans</b>; every design saves and opens again.</li>
       </ul></div>
     </div>
   </div>
@@ -94,7 +121,7 @@
       <div class="card"><h3>Road and traffic</h3><p>Pick the road category and type the CVPD, growth and design life.</p></div>
       <div class="card"><h3>Subgrade and layers</h3><p>Type the CBR and the BC, DBM, WMM and GSB thicknesses.</p></div>
       <div class="card"><h3>See the result</h3><p>PASS or FAIL at once, with the strains, the allowed values and the life in msa.</p></div>
-      <div class="card"><h3>Save and report</h3><p>Save the design, open it later, and make the PDF or Excel report.</p></div>
+      <div class="card"><h3>Save and report</h3><p>Save the design, open it later, and make the full report in Word and PDF.</p></div>
     </div>
   </div>
 </section>
@@ -102,7 +129,7 @@
 <section>
   <div class="wrap">
     <h2>What you get</h2>
-    <ul class="chips"><li>PASS / FAIL verdict</li><li>Fatigue and rutting table</li><li>Crust drawing to scale</li><li>Compare options</li><li>PDF report</li><li>Excel report</li><li>Saved designs</li></ul>
+    <ul class="chips"><li>PASS / FAIL verdict</li><li>Fatigue and rutting table</li><li>Crust drawing to scale</li><li>Compare options</li><li>Full report in Word</li><li>Full report in PDF</li><li>Excel sheet</li><li>IITPAVE input file</li><li>Saved designs</li></ul>
     <p class="small">Coming next: overlays by IRC:115 (from deflection data).</p>
   </div>
 </section>
